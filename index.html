@@ -146,7 +146,20 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:50px 5vw 60
 section{transform-origin:50% 100%}
 .rv3{transition:transform .5s ease-out,opacity .5s ease-out;will-change:transform}
 @media(min-width:760px){.hero{min-height:135vh}.hero-in{position:sticky;top:12vh}}
-.hero-in{text-shadow:0 2px 14px rgba(11,20,38,.9)}main p,main h2,main h3{text-shadow:0 1px 10px rgba(11,20,38,.85)}.hero-in h1,.hero-in .btn,.hero-in .chips li{text-shadow:none}.hero-in h1{filter:drop-shadow(0 2px 10px rgba(11,20,38,.9))}</style>
+.hero-in{text-shadow:0 2px 14px rgba(11,20,38,.9)}main p,main h2,main h3{text-shadow:0 1px 10px rgba(11,20,38,.85)}.hero-in h1,.hero-in .btn,.hero-in .chips li{text-shadow:none}.hero-in h1{filter:drop-shadow(0 2px 10px rgba(11,20,38,.9))}
+@property --bg{syntax:'<color>';inherits:true;initial-value:#0b1426}
+@property --mint{syntax:'<color>';inherits:true;initial-value:#5eead4}
+body{transition:--bg .8s ease,--mint .8s ease}
+html{transition:--bg .8s ease,--mint .8s ease}
+html[data-th="skills"]{--bg:#170f2e;--mint:#c4b5fd}
+html[data-th="experience"]{--bg:#0c1f1b;--mint:#6ee7b7}
+html[data-th="projects"]{--bg:#26101d;--mint:#fb7185}
+html[data-th="linkedin"]{--bg:#0a1d36;--mint:#60a5fa}
+html[data-th="education"]{--bg:#1e190c;--mint:#fbbf24}
+#px{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#px i{position:absolute;left:0;top:0;display:block;border:2px solid var(--mint);opacity:.35;will-change:transform;transition:border-color .8s}
+#px i.f{background:var(--mint);opacity:.16;border:0}
+</style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -435,6 +448,7 @@ var LINKS = [
 })();
 </script>
 
+<div id="px" aria-hidden="true"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <script>
 (function(){
@@ -499,6 +513,36 @@ e.style.transform='perspective(900px) rotateX('+(m*7).toFixed(2)+'deg) translate
 if(h&&innerWidth>=760){var f=Math.min(1,scrollY/(vh*.9));h.style.opacity=(1-f*.9).toFixed(2);h.style.transform='translateZ(0) scale('+(1-f*.08).toFixed(3)+')'}}
 addEventListener('scroll',sc,{passive:true});sc();
 }
+})();
+</script>
+<script>
+(function(){
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var root=document.documentElement;
+// 1) page palette changes as each section crosses the middle of the screen
+var ids=['about','skills','experience','projects','linkedin','education','contact'];
+if('IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.id;
+  if(id==='about'||id==='contact')root.removeAttribute('data-th');else root.setAttribute('data-th',id)}})},{rootMargin:'-50% 0px -50% 0px'});
+ ids.forEach(function(i){var el=document.getElementById(i);if(el)io.observe(el)});
+ var hero=document.querySelector('.hero');if(hero)io.observe(hero);
+}
+// 2) floating shapes at different speeds, small ones slower and blurred (depth)
+var box=document.getElementById('px');if(!box||reduce)return;
+var N=innerWidth<760?10:16,items=[],i;
+for(i=0;i<N;i++){
+ var big=i%3===0,sz=big?46+(i*7)%40:14+(i*5)%18,sp=big?.55-(i%4)*.03:.2+(i%4)*.06;
+ var e=document.createElement('i');e.className=(i%2?'f':'');
+ e.style.width=sz+'px';e.style.height=sz+'px';
+ e.style.borderRadius=(i%4===0?'50%':i%4===1?'6px':'12px');
+ if(!big)e.style.filter='blur(2px)';
+ box.appendChild(e);
+ items.push({e:e,x:((i*137)%100)/100,y:((i*61)%100)/100,s:sp,r:(i*23)%360,sz:sz});
+}
+function upd(){var H=innerHeight,W=innerWidth,y=scrollY,R=H+200;
+ items.forEach(function(o){var py=((o.y*R-y*o.s)%R+R)%R-100,px=o.x*(W-o.sz);
+  o.e.style.transform='translate3d('+px.toFixed(1)+'px,'+py.toFixed(1)+'px,0) rotate('+(o.r+y*.05).toFixed(1)+'deg)'})}
+addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();
 })();
 </script>
 </body>

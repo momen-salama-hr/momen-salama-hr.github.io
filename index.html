@@ -159,6 +159,14 @@ html[data-th="education"]{--bg:#1e190c;--mint:#fbbf24}
 #px{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 #px i{position:absolute;left:0;top:0;display:block;border:2px solid var(--mint);opacity:.35;will-change:transform;transition:border-color .8s}
 #px i.f{background:var(--mint);opacity:.16;border:0}
+
+.ex{list-style:none;cursor:pointer;position:relative;margin-left:-18px;padding:5px 0 5px 22px;-webkit-tap-highlight-color:transparent}
+.ex::before{content:"+";position:absolute;left:2px;top:3px;width:16px;height:16px;line-height:15px;text-align:center;border:1px solid currentColor;border-radius:50%;font-size:13px;color:var(--accent,#5eead4);transition:transform .25s}
+.ex[aria-expanded="true"]::before{content:"\2212"}
+.ex .et{border-bottom:1px dashed rgba(255,255,255,.35)}
+.ex:focus-visible{outline:2px solid var(--accent,#5eead4);outline-offset:2px;border-radius:4px}
+.ex .ed{display:block;max-height:0;overflow:hidden;opacity:0;font-size:.93em;color:rgba(255,255,255,.78);transition:max-height .3s ease,opacity .3s ease,margin .3s}
+.ex[aria-expanded="true"] .ed{max-height:12em;opacity:1;margin-top:4px}
 </style>
 </head>
 <body>
@@ -220,11 +228,11 @@ html[data-th="education"]{--bg:#1e190c;--mint:#fbbf24}
     </div>
     <div class="job"><span class="date">Course</span><h3>HR course</h3>
       <p>A course covering the HR field, with an explanation of each HR department. What I learned:</p>
-      <ul><li>OD (organizational development)<span style="display:block;opacity:.78;font-size:.93em;margin:2px 0 6px">How a company improves the way it works: its structure, culture and teamwork, so people and the business perform better.</span></li><li>Recruitment<span style="display:block;opacity:.78;font-size:.93em;margin:2px 0 6px">Finding, interviewing and hiring the right people for open roles.</span></li><li>Employee affairs<span style="display:block;opacity:.78;font-size:.93em;margin:2px 0 6px">The day-to-day care of staff: contracts, files, leave, attendance and HR paperwork.</span></li><li>Compensation and benefits<span style="display:block;opacity:.78;font-size:.93em;margin:2px 0 6px">How pay is set and paid: salaries, wages, bonuses and benefits, so pay is fair and on time.</span></li><li>Training<span style="display:block;opacity:.78;font-size:.93em;margin:2px 0 6px">Building employees' skills through courses and development plans so they can do their jobs well and grow.</span></li></ul>
+      <ul><li class="ex" tabindex="0" role="button" aria-expanded="false"><span class="et">OD (organizational development)</span><span class="ed">How a company improves the way it works: its structure, culture and teamwork, so people and the business perform better.</span></li><li class="ex" tabindex="0" role="button" aria-expanded="false"><span class="et">Recruitment</span><span class="ed">Finding, interviewing and hiring the right people for open roles.</span></li><li class="ex" tabindex="0" role="button" aria-expanded="false"><span class="et">Employee affairs</span><span class="ed">The day-to-day care of staff: contracts, files, leave, attendance and HR paperwork.</span></li><li class="ex" tabindex="0" role="button" aria-expanded="false"><span class="et">Compensation and benefits</span><span class="ed">How pay is set and paid: salaries, wages, bonuses and benefits, so pay is fair and on time.</span></li><li class="ex" tabindex="0" role="button" aria-expanded="false"><span class="et">Training</span><span class="ed">Building employees' skills through courses and development plans so they can do their jobs well and grow.</span></li></ul>
     </div>
     <div class="job"><span class="date">Course</span><h3>Data analysis course</h3>
       <p>A course covering data analysis, with an explanation of each tool. What I learned:</p>
-      <ul><li>Statistics<span style="display:block;opacity:.78;font-size:.93em;margin:2px 0 6px">Gives the base for reading data correctly: averages, spread, trends and comparisons, so conclusions are not guesses.</span></li><li>Excel and advanced formulas<span style="display:block;opacity:.78;font-size:.93em;margin:2px 0 6px">The main tool for organizing and calculating data. Advanced formulas save time and handle complex lookups and logic.</span></li><li>Power Query<span style="display:block;opacity:.78;font-size:.93em;margin:2px 0 6px">Cleans and combines data from many sources automatically, so the same prep steps do not have to be repeated by hand.</span></li><li>Power BI<span style="display:block;opacity:.78;font-size:.93em;margin:2px 0 6px">Turns data into interactive dashboards and reports that managers can read quickly.</span></li><li>SQL<span style="display:block;opacity:.78;font-size:.93em;margin:2px 0 6px">The language for pulling and filtering data from databases, so you can get exactly the data you need.</span></li><li>Python<span style="display:block;opacity:.78;font-size:.93em;margin:2px 0 6px">A programming language for automating work and doing deeper analysis on larger data than spreadsheets handle well.</span></li></ul>
+      <ul><li class="ex" tabindex="0" role="button" aria-expanded="false"><span class="et">Statistics</span><span class="ed">Gives the base for reading data correctly: averages, spread, trends and comparisons, so conclusions are not guesses.</span></li><li class="ex" tabindex="0" role="button" aria-expanded="false"><span class="et">Excel and advanced formulas</span><span class="ed">The main tool for organizing and calculating data. Advanced formulas save time and handle complex lookups and logic.</span></li><li class="ex" tabindex="0" role="button" aria-expanded="false"><span class="et">Power Query</span><span class="ed">Cleans and combines data from many sources automatically, so the same prep steps do not have to be repeated by hand.</span></li><li class="ex" tabindex="0" role="button" aria-expanded="false"><span class="et">Power BI</span><span class="ed">Turns data into interactive dashboards and reports that managers can read quickly.</span></li><li class="ex" tabindex="0" role="button" aria-expanded="false"><span class="et">SQL</span><span class="ed">The language for pulling and filtering data from databases, so you can get exactly the data you need.</span></li><li class="ex" tabindex="0" role="button" aria-expanded="false"><span class="et">Python</span><span class="ed">A programming language for automating work and doing deeper analysis on larger data than spreadsheets handle well.</span></li></ul>
     </div>
   </section>
 
@@ -543,6 +551,9 @@ function upd(){var H=innerHeight,W=innerWidth,y=scrollY,R=H+200;
   o.e.style.transform='translate3d('+px.toFixed(1)+'px,'+py.toFixed(1)+'px,0) rotate('+(o.r+y*.05).toFixed(1)+'deg)'})}
 addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();
 })();
+</script>
+<script>
+document.querySelectorAll('.ex').forEach(function(e){function t(){e.setAttribute('aria-expanded',e.getAttribute('aria-expanded')==='true'?'false':'true')}e.addEventListener('click',t);e.addEventListener('keydown',function(k){if(k.key==='Enter'||k.key===' '){k.preventDefault();t()}})});
 </script>
 </body>
 </html>
